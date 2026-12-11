@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('guides')).sort(
+  (a, b) => b.data.updatedAt.localeCompare(a.data.updatedAt),
+);
+
+const title = 'Size Guides — Real Numbers, Real Sources';
+const description =
+  'Long-form size comparisons with every number traced to a published source: how big whales, towers and landmarks really are, laid out on one scale.';
+const path = '/guides/';
+---
+
+<BaseLayout title={title} description={description} path={path}>
+  <section class="section">
+    <div class="container narrow">
+      <h1>Size Guides</h1>
+      <p class="lede">
+        In-depth guides to how big things really are — worked out from published
+        sources, one number at a time, and linked back into the comparisons so you
+        can see the proportions for yourself.
+      </p>
+
+      <ul class="guide-list">
+        {entries.map((entry) => (
+          <li>
+            <a href={`/guides/${entry.id}/`}>{entry.data.heading}</a>
+            <p>{entry.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

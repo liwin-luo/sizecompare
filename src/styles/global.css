@@ -189,3 +189,60 @@ a:hover { color: var(--primary-strong); }
   z-index: 100;
 }
 .skip-link:focus { left: 0; color: #fff; }
+
+/* ── guides (long-form articles) ── */
+
+.crumb {
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+}
+.crumb a { color: var(--ink-faint); }
+
+.guide-prose {
+  margin-top: 20px;
+  line-height: 1.7;
+}
+.guide-prose p { margin: 0 0 16px; }
+.guide-prose h2 { margin: 32px 0 12px; }
+.guide-prose h3 { margin: 24px 0 8px; }
+.guide-prose ul,
+.guide-prose ol { margin: 0 0 16px 24px; }
+.guide-prose li { margin-bottom: 6px; }
+.guide-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.guide-prose th,
+.guide-prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.guide-prose th { background: var(--surface-2); font-weight: 600; }
+.guide-prose td:last-child, .guide-prose th:last-child { text-align: right; }
+
+.guide-faq { margin-bottom: 16px; }
+.guide-faq h3 { margin-bottom: 6px; }
+
+.guide-sources { margin: 12px 0 0 24px; font-size: 0.9375rem; }
+.guide-sources li { margin-bottom: 10px; }
+.guide-sources span { display: block; color: var(--ink-faint); font-size: 0.875rem; }
+.guide-sources-note { color: var(--ink-faint); font-size: 0.875rem; margin-top: 8px; }
+
+.guide-list { list-style: none; margin: 24px 0 0; padding: 0; }
+.guide-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.guide-list a { font-weight: 600; font-size: 1.0625rem; }
+.guide-list p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.9375rem; }

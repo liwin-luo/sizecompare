@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../site.config';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const fm = entry.data;
+const path = `/guides/${entry.id}/`;
+const canonical = new URL(path, Astro.site).toString();
+const showUpdated = fm.updatedAt > fm.publishedAt;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  headline: fm.heading,
+  description: fm.description,
+  datePublished: fm.publishedAt,
+  dateModified: fm.updatedAt,
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.origin },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.origin },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: fm.faq.map((q) => ({
+    '@type': 'Question',
+    name: q.question,
+    acceptedAnswer: { '@type': 'Answer', text: q.answer },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.origin },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: new URL('/guides/', SITE.origin).toString() },
+    { '@type': 'ListItem', position: 3, name: fm.heading },
+  ],
+};
+---
+
+<BaseLayout title={fm.title} description={fm.description} path={path}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(articleJsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqJsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbJsonLd)} />
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{fm.heading}</span></p>
+      <h1>{fm.heading}</h1>
+      <p class="lede">
+        By {SITE.name} · Published {fm.publishedAt}{showUpdated && ` · Reviewed ${fm.updatedAt}`}
+      </p>
+
+      <div class="guide-prose">
+        <Content />
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      {fm.faq.map((q) => (
+        <div class="guide-faq">
+          <h3>{q.question}</h3>
+          <p>{q.answer}</p>
+        </div>
+      ))}
+
+      <h2>Sources</h2>
+      <p class="guide-sources-note">Every number above traces to these sources; links were live on the date we checked them.</p>
+      <ol class="guide-sources">
+        {fm.sources.map((s) => (
+          <li>
+            <a href={s.url} rel="noopener">{s.title}</a>
+            <span>{s.publisher} · checked {s.accessed}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
